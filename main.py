@@ -2,8 +2,6 @@
 from random import randint
 import numpy as np
 
-PROGRAM = True
-
 
 def make_arr_of_squares(raw_matx: list):
     """В двумерном массиве заменяет все элементы их квадратами"""
@@ -48,27 +46,36 @@ def find_sum_of_positive_elements_in_rows_without_zeroes(raw_matx: list):
 
 
 def matrix_size_input():
-    """ Вычисляет количество строк и
-    столбцов двумерного массива"""
+    """Запрашивает количество строк и столбцов матрицы"""
     while True:
-
-        rows_quantity = input("Введите количество "
-                              "строк в вашем массиве: ")
         try:
-            rows_quantity = int(rows_quantity)
+            rows_quantity = int(
+                input("Введите количество строк в вашем массиве: ")
+            )
+
+            if rows_quantity <= 0:
+                print("ОШИБКА: Количество строк должно быть положительным")
+                continue
+
             break
+
         except ValueError:
-            print("ОШИБКА: Введите число")
+            print("ОШИБКА: Введите целое число")
 
     while True:
-
-        columns_quantity = input("Введите количество "
-                                 "столбцов в вашем массиве: ")
         try:
-            columns_quantity = int(columns_quantity)
+            columns_quantity = int(
+                input("Введите количество столбцов в вашем массиве: ")
+            )
+
+            if columns_quantity <= 0:
+                print("ОШИБКА: Количество столбцов должно быть положительным")
+                continue
+
             break
+
         except ValueError:
-            print("ОШИБКА: Введите число")
+            print("ОШИБКА: Введите целое число")
 
     return rows_quantity, columns_quantity
 
@@ -108,15 +115,25 @@ def inputs():
             continue
 
         if filling_method == 0:
-            datas = str(input("По порядку слева направо для каждой строки"
-                              f" введите {rows_quantity * columns_quantity}"
-                              " вещественных\n"
-                              f"чисел (числа) для массива через "
-                              "пробел. Для ввода дробей используйте точку.\n"
-                              "Пример ввода: 1 2 3 0.1 "
-                              "0.2 0.3\nВвод: ")).split(" ")
-            return make_matrix(rows_quantity, columns_quantity, datas)
+            while True:
+                datas = input(
+                    f"Введите {rows_quantity * columns_quantity} "
+                    "вещественных чисел через пробел: "
+                ).split()
 
+                if len(datas) != rows_quantity * columns_quantity:
+                    print("ОШИБКА: Неверное количество элементов")
+                    continue
+
+                try:
+                    datas = [float(value) for value in datas]
+                except ValueError:
+                    print("ОШИБКА: Все элементы должны быть числами")
+                    continue
+
+                return make_matrix(
+                    rows_quantity, columns_quantity, datas
+                )
         if filling_method == 1:
             datas = [randint(0, 100)
                      for _ in range(rows_quantity * columns_quantity)]
